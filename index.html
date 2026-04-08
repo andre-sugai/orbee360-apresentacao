@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbee360 — Apresentação Institucional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs':   ['1.0125rem',  '1.35rem'],
+                        'sm':   ['1.18125rem', '1.6875rem'],
+                        'base': ['1.35rem',    '2.025rem'],
+                        'lg':   ['1.51875rem', '2.3625rem'],
+                        'xl':   ['1.6875rem',  '2.3625rem'],
+                        '2xl':  ['2.025rem',   '2.7rem'],
+                        '3xl':  ['2.53125rem', '3.0375rem'],
+                        '4xl':  ['3.0375rem',  '3.375rem'],
+                        '5xl':  ['4.05rem',    '1'],
+                        '6xl':  ['5.0625rem',  '1'],
+                        '7xl':  ['6.075rem',   '1'],
+                        '8xl':  ['8.1rem',     '1'],
+                        '9xl':  ['10.8rem',    '1']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            margin: 0;
+            overflow: hidden;
+            font-size: 1.35rem;
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            padding: 1.5rem;
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-y: auto;
+            box-sizing: border-box;
+            -webkit-overflow-scrolling: touch;
+            background-color: #ffffff;
+        }
+        .slide > *:not(.slide-bg):not(.slide-overlay) { position: relative; z-index: 2; }
+        .slide.active { display: flex; animation: fadeIn 0.6s ease-out; }
+
+        @keyframes fadeIn    { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float     { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse-btn { 0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); } 70% { box-shadow: 0 0 0 14px rgba(239,68,68,0); } }
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes slide-in-left  { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+
+        .float          { animation: float 3s ease-in-out infinite; }
+        .float-delay    { animation: float 3s ease-in-out 1s infinite; }
+        .float-delay-2  { animation: float 3s ease-in-out 2s infinite; }
+        .pulse-btn      { animation: pulse-btn 2s infinite; }
+        .spin-slow      { animation: spin-slow 10s linear infinite; }
+
+        .accent-red    { color: #ef4444; }
+        .accent-orange { color: #f97316; }
+
+        .bg-card {
+            background: #f5f5f5;
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        .nav-btn {
+            background: #f0f0f0;
+            padding: 0.75rem;
+            border-radius: 1.2rem;
+            transition: all 0.2s;
+            border: 1px solid #d1d5db;
+            color: #1a1a1a;
+        }
+        .nav-btn:hover { background: #e5e7eb; transform: scale(1.05); border-color: #ef4444; }
+
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* cidade pill */
+        .city-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(239,68,68,0.07);
+            border: 1px solid rgba(239,68,68,0.2);
+            border-radius: 2rem;
+            padding: 0.25rem 0.7rem;
+            font-size: 0.78em;
+            font-weight: 600;
+            color: #b91c1c;
+        }
+
+        /* credencial badge */
+        .cred-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #f9f9f9;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.78em;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        @media (min-width: 768px) {
+            .slide { padding: 3rem; padding-top: 4rem; }
+            .bg-card { border-radius: 2rem; padding: 2.5rem; }
+            .nav-btn { padding: 1rem; }
+        }
+        @media (min-width: 1024px) {
+            .slide { padding: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logo Fixo -->
+    <div class="fixed top-4 left-4 md:top-8 md:left-8 z-50">
+        <img src="logo.png" alt="Orbee360" class="h-12 w-12 md:h-20 md:w-20 object-contain drop-shadow-2xl">
+    </div>
+
+    <!-- ===== SLIDE 1: CAPA ===== -->
+    <div class="slide active" id="slide1">
+        <div class="space-y-5 max-w-4xl mx-auto">
+            <div class="flex justify-center gap-4">
+                <span class="float"        style="font-size:4.725rem;line-height:1;" role="img" aria-label="foguete">🚀</span>
+                <span class="float-delay"  style="font-size:4.725rem;line-height:1;" role="img" aria-label="estrela">⭐</span>
+                <span class="float-delay-2"style="font-size:4.725rem;line-height:1;" role="img" aria-label="gráfico">📈</span>
+            </div>
+            <p class="text-red-500 font-bold tracking-[0.3em] uppercase text-xs md:text-sm">Apresentação Institucional</p>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-black leading-tight text-gray-900">
+                Orbee<span class="accent-red">360</span>
+            </h1>
+            <div class="h-1 w-24 bg-red-600 mx-auto"></div>
+            <p class="text-xl md:text-3xl font-semibold text-gray-800">Presença Digital que<br>Gera Resultado</p>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                    <i class="fa-solid fa-user text-red-500 text-sm"></i>
+                </div>
+                <p class="text-base md:text-lg text-gray-500 font-light">
+                    <span class="text-gray-900 font-semibold">André Sugai</span> — Fundador &nbsp;|&nbsp; São Paulo, SP
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 2: QUEM SOMOS ===== -->
+    <div class="slide" id="slide2">
+        <h2 class="text-2xl md:text-4xl font-bold mb-6 md:mb-10 text-left w-full max-w-5xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Quem é a <span class="accent-red">Orbee360?</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl">
+            <!-- Sobre a empresa -->
+            <div class="bg-card text-left space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="float" style="font-size:2.5rem;" role="img" aria-label="alvo">🎯</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900">Nossa Missão</h3>
+                </div>
+                <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                    Agência especializada em <strong>gerenciamento de perfis no Google Meu Negócio</strong>, focada em fazer negócios locais serem encontrados, escolhidos e avaliados positivamente no Google.
+                </p>
+                <div class="flex items-start gap-2 text-sm md:text-base text-green-600">
+                    <i class="fa-solid fa-circle-check mt-0.5 shrink-0"></i>
+                    <span class="text-gray-600">Encontrado por novos clientes</span>
+                </div>
+                <div class="flex items-start gap-2 text-sm md:text-base text-green-600">
+                    <i class="fa-solid fa-circle-check mt-0.5 shrink-0"></i>
+                    <span class="text-gray-600">Escolhido com base na reputação</span>
+                </div>
+                <div class="flex items-start gap-2 text-sm md:text-base text-green-600">
+                    <i class="fa-solid fa-circle-check mt-0.5 shrink-0"></i>
+                    <span class="text-gray-600">Avaliado positivamente no Google</span>
+                </div>
+            </div>
+            <!-- Fundador -->
+            <div class="bg-card text-left space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="float-delay" style="font-size:2.5rem;" role="img" aria-label="homem">👨‍💻</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-900">André Sugai</h3>
+                        <p class="text-xs text-red-500 uppercase tracking-widest font-bold">Fundador</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                    Publicitário e programador fullstack com trajetória em grandes veículos de comunicação e tecnologia do Brasil.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="cred-badge"><i class="fa-solid fa-trophy text-amber-500"></i> Prêmio iBest — Tecnologia</span>
+                    <span class="cred-badge"><i class="fa-solid fa-graduation-cap text-blue-500"></i> Mackenzie</span>
+                    <span class="cred-badge"><i class="fa-solid fa-code text-purple-500"></i> Trybe Fullstack</span>
+                    <span class="cred-badge"><i class="fa-solid fa-newspaper text-gray-500"></i> UOL</span>
+                    <span class="cred-badge"><i class="fa-solid fa-newspaper text-gray-500"></i> TechTudo</span>
+                    <span class="cred-badge"><i class="fa-solid fa-newspaper text-gray-500"></i> Editora Globo</span>
+                    <span class="cred-badge"><i class="fa-solid fa-newspaper text-gray-500"></i> iMasters</span>
+                    <span class="cred-badge"><i class="fa-solid fa-newspaper text-gray-500"></i> Photoshop Creative</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 3: SERVIÇOS GMB ===== -->
+    <div class="slide" id="slide3">
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 text-left w-full max-w-6xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            O que fazemos no <span class="accent-red">Google Meu Negócio</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 w-full max-w-6xl">
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-red-600/20">
+                    <i class="fa-brands fa-google text-red-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Criação e Otimização de Perfis</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Perfil completo, categorias certas e SEO local para ranquear no topo.</p>
+                </div>
+            </div>
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-blue-600/20">
+                    <i class="fa-solid fa-calendar-check text-blue-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Posts SEO-Otimizados 3× por Dia</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Publicação diária de conteúdo estratégico para aumentar a visibilidade.</p>
+                </div>
+            </div>
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-yellow-600/20">
+                    <i class="fa-solid fa-star text-yellow-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Resposta a Todas as Avaliações</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Gestão ativa da reputação: respondemos positivas e negativas com estratégia.</p>
+                </div>
+            </div>
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-green-600/20">
+                    <i class="fa-solid fa-chart-line text-green-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Monitoramento de Desempenho</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Visibilidade local, cliques, rotas e ligações acompanhados de perto.</p>
+                </div>
+            </div>
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-purple-600/20">
+                    <i class="fa-solid fa-magnifying-glass text-purple-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Estratégia de Palavras-Chave</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Pesquisa e aplicação de termos por segmento e localidade.</p>
+                </div>
+            </div>
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-orange-600/20">
+                    <i class="fa-solid fa-binoculars text-orange-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Acompanhamento de Concorrentes</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Análise contínua do mercado para manter sua posição à frente.</p>
+                </div>
+            </div>
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-teal-600/20">
+                    <i class="fa-solid fa-file-chart-column text-teal-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Relatórios Mensais</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Dados claros e objetivos sobre crescimento, alcance e resultados.</p>
+                </div>
+            </div>
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-red-600/20">
+                    <i class="fa-solid fa-map-location-dot text-red-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Tráfego Pago para Google Maps</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Campanhas direcionadas para aparecer no mapa quando mais importa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 4: OUTROS SERVIÇOS ===== -->
+    <div class="slide" id="slide4">
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 text-left w-full max-w-5xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Outros <span class="accent-red">Serviços</span>
+        </h2>
+        <p class="text-gray-500 text-sm md:text-base mb-6 max-w-3xl text-left w-full max-w-5xl">
+            Além do Google Meu Negócio, entregamos soluções completas de presença digital:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-5xl">
+            <div class="bg-card text-center border-b-4 border-blue-500 flex flex-col items-center gap-3">
+                <div class="icon-box bg-blue-600/20 mx-auto">
+                    <span class="float" style="font-size:1.6rem;">🖥️</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Criação de Sites</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Sites modernos, rápidos e otimizados para conversão.</p>
+                </div>
+            </div>
+            <div class="bg-card text-center border-b-4 border-green-500 flex flex-col items-center gap-3">
+                <div class="icon-box bg-green-600/20 mx-auto">
+                    <span class="float-delay" style="font-size:1.6rem;">💬</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Automação WhatsApp & Chatbots</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Atendimento automático e qualificação de leads 24/7.</p>
+                </div>
+            </div>
+            <div class="bg-card text-center border-b-4 border-purple-500 flex flex-col items-center gap-3">
+                <div class="icon-box bg-purple-600/20 mx-auto">
+                    <span class="float-delay-2" style="font-size:1.6rem;">🌐</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Tour Virtual 360°</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Experiência imersiva integrada ao Google Maps.</p>
+                </div>
+            </div>
+            <div class="bg-card text-center border-b-4 border-amber-500 flex flex-col items-center gap-3 md:col-start-1">
+                <div class="icon-box bg-amber-600/20 mx-auto">
+                    <span class="float" style="font-size:1.6rem;">📲</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Chip NFC</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Captação de avaliações Google com um simples toque.</p>
+                </div>
+            </div>
+            <div class="bg-card text-center border-b-4 border-red-600 flex flex-col items-center gap-3">
+                <div class="icon-box bg-red-600/20 mx-auto">
+                    <span class="float-delay" style="font-size:1.6rem;">🖨️</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Impressão 3D</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Prototipagem, brindes e materiais personalizados.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 5: CASE UNIFLEX — O QUE FOI FEITO ===== -->
+    <div class="slide" id="slide5">
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-6 text-left w-full max-w-5xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Case <span class="accent-red">Uniflex</span> — Missão Cumprida
+        </h2>
+        <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Destaque número -->
+            <div class="bg-card text-left flex flex-col justify-between space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="float-delay-2" style="font-size:2.5rem;">🏆</span>
+                    <div>
+                        <p class="text-xs text-red-500 uppercase tracking-widest font-bold">Resultado</p>
+                        <h3 class="font-black text-gray-900 text-xl md:text-2xl">Recuperação em escala nacional</h3>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-xs md:text-sm leading-relaxed">
+                    Trabalho de recuperação de perfis para a rede Uniflex com unidades distribuídas em todo o Brasil — de capitais nordestinas a praças estratégicas em São Paulo.
+                </p>
+                <div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-center">
+                    <p class="text-5xl md:text-6xl font-black text-red-500">21</p>
+                    <p class="text-gray-600 text-sm font-semibold mt-1">Perfis Recuperados e Entregues</p>
+                    <div class="flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-circle-check text-green-500"></i>
+                        <span class="text-green-600 text-xs font-bold">100% Operacionais</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Cidades -->
+            <div class="bg-card text-left space-y-4">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-map-location-dot text-red-500 text-lg"></i>
+                    <p class="font-bold text-sm md:text-base text-gray-900">Unidades Entregues</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2 font-semibold">Capitais</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> Teresina</span>
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> João Pessoa</span>
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> Porto Velho</span>
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> Maceió</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2 font-semibold">São Paulo — SP</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> Morumbi</span>
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> Brooklin</span>
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> Alphaville</span>
+                        <span class="city-pill"><i class="fa-solid fa-location-dot"></i> Anália Franco</span>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-xs md:text-sm italic">+ demais unidades em todo o território nacional.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 6: CASE UNIFLEX — EM ANDAMENTO ===== -->
+    <div class="slide" id="slide6">
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 text-left w-full max-w-5xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Case <span class="accent-red">Uniflex</span> — Em Andamento
+        </h2>
+        <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- Em recuperação -->
+            <div class="relative rounded-2xl overflow-hidden border border-amber-400/40 bg-amber-50 flex flex-col">
+                <div class="bg-amber-100 border-b border-amber-300/50 px-5 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="float" style="font-size:1.4rem;">🔄</span>
+                        <div class="text-left">
+                            <p class="text-amber-600 font-black text-xs md:text-sm uppercase tracking-widest">Em Recuperação Ativa</p>
+                            <p class="text-amber-500/80 text-[13.5px] font-medium">Fase final de entrega</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[13.5px] text-gray-500 uppercase tracking-wider">Perfis</p>
+                        <p class="text-2xl md:text-3xl font-black text-gray-900 leading-none">5</p>
+                    </div>
+                </div>
+                <div class="px-5 py-4 flex-1 space-y-2 text-left">
+                    <p class="text-gray-500 text-[13.5px] uppercase tracking-widest mb-3 font-semibold">Unidades:</p>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-rotate text-amber-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Boa Viagem</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-rotate text-amber-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Rio Claro</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-rotate text-amber-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Jardins</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-rotate text-amber-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Cambuí</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-rotate text-amber-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">América</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Para criação -->
+            <div class="relative rounded-2xl overflow-hidden border border-blue-400/40 bg-blue-50 flex flex-col">
+                <div class="bg-blue-100 border-b border-blue-300/50 px-5 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="float-delay" style="font-size:1.4rem;">🆕</span>
+                        <div class="text-left">
+                            <p class="text-blue-700 font-black text-xs md:text-sm uppercase tracking-widest">Criação do Zero</p>
+                            <p class="text-blue-600/80 text-[13.5px] font-medium">Novos perfis a entregar</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[13.5px] text-gray-500 uppercase tracking-wider">Perfis</p>
+                        <p class="text-2xl md:text-3xl font-black text-blue-600 leading-none">5</p>
+                    </div>
+                </div>
+                <div class="px-5 py-4 flex-1 space-y-2 text-left">
+                    <p class="text-gray-500 text-[13.5px] uppercase tracking-widest mb-3 font-semibold">Unidades:</p>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-plus text-blue-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Mateus Grou</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-plus text-blue-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Gabriel</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-plus text-blue-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Macapá — Lobato Conceito</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-plus text-blue-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Lajeado</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-plus text-blue-500 shrink-0"></i>
+                        <span><strong class="text-gray-900">Revenda Arcanjo Casa</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 w-full max-w-5xl bg-red-50 border border-red-200 rounded-2xl p-3 md:p-4 text-left flex items-center gap-3">
+            <i class="fa-solid fa-circle-info text-red-400 text-lg shrink-0"></i>
+            <p class="text-red-700 text-xs md:text-sm leading-relaxed">
+                Total do projeto Uniflex: <strong>31 perfis</strong> — 21 entregues + 10 em finalização.
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 7: POR QUE A ORBEE360 ===== -->
+    <div class="slide" id="slide7">
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 w-full max-w-5xl text-center text-gray-900">
+            Por que a <span class="accent-red">Orbee360</span>?
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-5xl">
+            <div class="bg-card text-center space-y-3">
+                <span class="float"        style="font-size:3.375rem;line-height:1;" role="img" aria-label="escala">📊</span>
+                <h3 class="font-bold text-sm md:text-base text-gray-900">Qualquer Escala</h3>
+                <p class="text-gray-500 text-xs md:text-sm">De restaurantes locais a redes com dezenas de unidades em todo o Brasil.</p>
+            </div>
+            <div class="bg-card text-center space-y-3">
+                <span class="float-delay"  style="font-size:3.375rem;line-height:1;" role="img" aria-label="consistência">🎯</span>
+                <h3 class="font-bold text-sm md:text-base text-gray-900">Consistência Total</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Qualidade mantida em cada perfil, independentemente do volume de unidades.</p>
+            </div>
+            <div class="bg-card text-center space-y-3">
+                <span class="float-delay-2"style="font-size:3.375rem;line-height:1;" role="img" aria-label="resultado">🏆</span>
+                <h3 class="font-bold text-sm md:text-base text-gray-900">Resultados Reais</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Perfis que aparecem, são clicados e geram clientes — não apenas métricas de vaidade.</p>
+            </div>
+        </div>
+        <div class="mt-6 md:mt-8 bg-red-50 border border-red-200 rounded-2xl p-4 md:p-6 max-w-3xl text-center">
+            <p class="text-sm md:text-lg italic text-gray-600 leading-relaxed">
+                "Enquanto você cuida do seu negócio,<br class="hidden md:block"> a Orbee360 garante que o Google trabalhe por você."
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 8: ENCERRAMENTO / CTA ===== -->
+    <div class="slide" id="slide8">
+        <div class="text-center space-y-6 md:space-y-8 px-2 max-w-4xl mx-auto">
+            <div class="flex justify-center gap-3">
+                <span class="float"        style="font-size:5.0625rem;line-height:1;" role="img" aria-label="foguete">🚀</span>
+                <span class="float-delay"  style="font-size:5.0625rem;line-height:1;" role="img" aria-label="gráfico">📈</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl font-black leading-tight text-gray-900">
+                Vamos colocar o seu negócio<br>no <span class="accent-red">topo do Google</span>?
+            </h1>
+            <p class="text-base md:text-xl text-gray-500 max-w-xl mx-auto leading-relaxed">
+                A <strong class="text-gray-900">Orbee360</strong> tem o método, a experiência e a escala para transformar sua presença digital em resultado real.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <div class="bg-card px-6 py-3 text-left">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Site</p>
+                    <p class="font-bold text-lg md:text-xl text-gray-900">orbee360.com.br</p>
+                </div>
+                <div class="bg-card px-6 py-3 text-left">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Localização</p>
+                    <p class="font-bold text-lg md:text-xl text-gray-900">São Paulo, SP</p>
+                </div>
+            </div>
+            <button class="px-8 py-4 md:px-12 md:py-5 bg-red-600 text-white font-black text-lg md:text-xl rounded-2xl hover:bg-red-500 transition shadow-2xl shadow-red-500/30 pulse-btn">
+                FALAR COM A ORBEE360
+            </button>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <div class="fixed bottom-4 right-4 md:bottom-10 md:right-10 flex gap-2 md:gap-4 items-center z-50">
+        <button onclick="prevSlide()" class="nav-btn">
+            <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+        <div class="px-4 py-1.5 md:px-6 md:py-2 bg-white border border-gray-200 rounded-full font-bold text-gray-500 min-w-[80px] md:min-w-[100px] text-center text-sm md:text-base shadow-sm">
+            <span id="slideCounter">1</span> / 8
+        </div>
+        <button onclick="nextSlide()" class="nav-btn bg-red-600 hover:bg-red-500 text-white border-red-600">
+            <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                s.classList.remove('active');
+                if (i + 1 === currentSlide) s.classList.add('active');
+            });
+            document.getElementById('slideCounter').innerText = currentSlide;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 1) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const diffX = touchStartX - e.changedTouches[0].screenX;
+            const diffY = touchStartY - e.changedTouches[0].screenY;
+            if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+                if (diffX > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>

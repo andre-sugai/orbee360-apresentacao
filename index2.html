@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbee360 — Proposta ADP Engenharia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs': ['1.0125rem', '1.35rem'],
+                        'sm': ['1.18125rem', '1.6875rem'],
+                        'base': ['1.35rem', '2.025rem'],
+                        'lg': ['1.51875rem', '2.3625rem'],
+                        'xl': ['1.6875rem', '2.3625rem'],
+                        '2xl': ['2.025rem', '2.7rem'],
+                        '3xl': ['2.53125rem', '3.0375rem'],
+                        '4xl': ['3.0375rem', '3.375rem'],
+                        '5xl': ['4.05rem', '1'],
+                        '6xl': ['5.0625rem', '1'],
+                        '7xl': ['6.075rem', '1'],
+                        '8xl': ['8.1rem', '1'],
+                        '9xl': ['10.8rem', '1']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;800&display=swap');
+        body { font-family: 'Urbanist', sans-serif; background-color: #ffffff; color: #1a1a1a; margin: 0; overflow: hidden; font-size: 1.35rem; }
+        .slide { display: none; position: relative; height: 100vh; height: 100dvh; width: 100vw; padding: 1.5rem; padding-top: 5rem; padding-bottom: 5rem; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow-y: auto; box-sizing: border-box; -webkit-overflow-scrolling: touch; background-color: #ffffff; }
+        .slide-bg { display: none; }
+        .slide-overlay { display: none; }
+        .slide > *:not(.slide-bg):not(.slide-overlay) { position: relative; z-index: 2; }
+        .slide.active { display: flex; animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .accent-red { color: #ef4444; }
+        .accent-orange { color: #f97316; }
+        .bg-card { background: #f5f5f5; border: 1px solid #e5e7eb; border-radius: 1.5rem; padding: 1.5rem; }
+        .nav-btn { background: #f0f0f0; padding: 0.75rem; border-radius: 1.2rem; transition: all 0.2s; border: 1px solid #d1d5db; color: #1a1a1a; }
+        .nav-btn:hover { background: #e5e7eb; transform: scale(1.05); border-color: #ef4444; }
+        .pill-service { padding: 0.6rem 1rem; border-radius: 1rem; border-left: 5px solid #ef4444; background: rgba(239, 68, 68, 0.08); text-align: left; }
+        .table-row { display: grid; grid-template-columns: 1.4fr 2fr 1fr; gap: 0.5rem; align-items: center; padding: 0.8rem 1rem; border-radius: 1rem; }
+        .table-head { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .table-body { background: #f9f9f9; border: 1px solid #e5e7eb; }
+        .table-body:nth-child(even) { background: #f0f0f0; }
+        .icon-box { width: 52px; height: 52px; border-radius: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+        /* Nano Banana character */
+        .nano { font-size: 4.725rem; line-height: 1; }
+
+        @media (min-width: 768px) {
+            .slide { padding: 3rem; padding-top: 4rem; }
+            .bg-card { border-radius: 2rem; padding: 2.5rem; }
+            .nav-btn { padding: 1rem; }
+            .nano { font-size: 6.75rem; }
+        }
+        @media (min-width: 1024px) {
+            .slide { padding: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logo Fixo -->
+    <div class="fixed top-4 left-4 md:top-8 md:left-8 z-50">
+        <img src="logo.png" alt="Orbee360 Logo" class="h-12 w-12 md:h-20 md:w-20 object-contain drop-shadow-2xl">
+    </div>
+
+    <!-- ===== SLIDE 1: CAPA ===== -->
+    <div class="slide active" id="slide1">
+        <img class="slide-bg" src="bg_slide1.png" alt="">
+        <div class="slide-overlay"></div>
+        <div class="space-y-5 max-w-4xl mx-auto">
+            <div class="flex justify-center">
+                <span class="nano" role="img" aria-label="foguete">🚀</span>
+            </div>
+            <p class="text-red-500 font-bold tracking-[0.3em] uppercase text-xs md:text-sm">Proposta Comercial</p>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-black leading-tight text-gray-900">
+                Orbee<span class="accent-red">360</span>
+            </h1>
+            <div class="h-1 w-24 bg-red-600 mx-auto"></div>
+            <p class="text-xl md:text-3xl font-semibold text-gray-800">Excelência em Presença Digital<br>e Reputação</p>
+            <p class="text-base md:text-lg text-gray-500 font-light max-w-2xl mx-auto leading-relaxed">
+                Conectamos a <span class="text-gray-900 font-semibold">ADP Engenharia</span> ao seu público local de forma estratégica, garantindo que sua identidade digital seja um reflexo fiel da qualidade do seu serviço.
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 2: SOBRE A ORBEE360 ===== -->
+    <div class="slide" id="slide2">
+        <img class="slide-bg" src="bg_slide2.png" alt="">
+        <div class="slide-overlay"></div>
+        <h2 class="text-2xl md:text-4xl font-bold mb-6 md:mb-10 text-left w-full max-w-5xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Quem é a <span class="accent-red">Orbee360?</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl">
+            <div class="bg-card text-left space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="nano text-4xl" role="img" aria-label="alvo">🎯</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900">Nossa Missão</h3>
+                </div>
+                <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                    Somos uma agência especializada em <strong>Gestão de Presença Digital</strong>, focada em conectar empresas ao seu público local de forma estratégica e profissional.
+                </p>
+                <p class="text-gray-500 text-sm md:text-base leading-relaxed">
+                    Nosso objetivo é garantir que a identidade digital da sua marca seja um <strong class="text-gray-900">reflexo fiel da qualidade</strong> do seu serviço físico.
+                </p>
+            </div>
+            <div class="bg-card text-left space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="nano text-4xl" role="img" aria-label="construção">🏗️</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900">Para a ADP Engenharia</h3>
+                </div>
+                <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                    Nosso objetivo é consolidar a <strong class="text-red-500">autoridade da ADP Engenharia</strong> no mercado digital, garantindo que a empresa seja:
+                </p>
+                <ul class="space-y-2 text-sm md:text-base">
+                    <li class="flex items-center gap-2 text-green-500"><i class="fa-solid fa-check-circle"></i> <span class="text-gray-600">Encontrada por novos clientes</span></li>
+                    <li class="flex items-center gap-2 text-green-500"><i class="fa-solid fa-check-circle"></i> <span class="text-gray-600">Ativa com sua base atual</span></li>
+                    <li class="flex items-center gap-2 text-green-500"><i class="fa-solid fa-check-circle"></i> <span class="text-gray-600">Referência local em engenharia</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 3: ESCOPO DOS SERVIÇOS ===== -->
+    <div class="slide" id="slide3">
+        <img class="slide-bg" src="bg_slide3.png" alt="">
+        <div class="slide-overlay"></div>
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 text-left w-full max-w-6xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Escopo dos <span class="accent-red">Serviços</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 w-full max-w-6xl">
+            <!-- GMN -->
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-red-600/20">
+                    <i class="fa-brands fa-google text-red-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Google Meu Negócio</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Otimização de SEO local, resposta a avaliações e postagens semanais de fotos de obras e projetos.</p>
+                </div>
+            </div>
+            <!-- Redes Sociais -->
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-purple-600/20">
+                    <i class="fa-solid fa-hashtag text-purple-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Redes Sociais (Instagram, Facebook e LinkedIn)</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Cronograma editorial, design de posts e legendas focadas em autoridade técnica e portfólio.</p>
+                </div>
+            </div>
+            <!-- Site -->
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-blue-600/20">
+                    <i class="fa-solid fa-globe text-blue-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Gestão de Site</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Atualização técnica e de conteúdo: portfólio de obras, serviços e blog.</p>
+                </div>
+            </div>
+            <!-- Tráfego Pago -->
+            <div class="bg-card flex items-start gap-3 md:gap-4 text-left">
+                <div class="icon-box bg-amber-600/20">
+                    <i class="fa-solid fa-chart-line text-amber-500 text-xl md:text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Tráfego Pago & Geração de Leads</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Campanhas Google Ads / Meta Ads com foco direto em pedidos de orçamento.</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 md:mt-6 flex justify-center">
+            <!-- <span class="nano" role="img" aria-label="banana nano feliz">🍌✨</span> -->
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 4: CRONOGRAMA DE INVESTIMENTO ===== -->
+    <div class="slide" id="slide4">
+        <img class="slide-bg" src="bg_slide4.png" alt="">
+        <div class="slide-overlay"></div>
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 text-left w-full max-w-5xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Cronograma de <span class="accent-red">Investimento</span>
+        </h2>
+
+        <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+
+            <!-- CARD MÊS 1 -->
+            <div class="relative rounded-2xl overflow-hidden border border-amber-400/40 bg-amber-50 flex flex-col">
+                <!-- Faixa topo -->
+                <div class="bg-amber-100 border-b border-amber-300/50 px-5 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🚀</span>
+                        <div class="text-left">
+                            <p class="text-amber-600 font-black text-xs md:text-sm uppercase tracking-widest">Mês 01</p>
+                            <p class="text-amber-500/80 text-[13.5px] font-medium">Setup &amp; Lançamento</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[13.5px] text-gray-500 uppercase tracking-wider">Investimento</p>
+                        <p class="text-2xl md:text-3xl font-black text-gray-900 leading-none">R$ 1.200</p>
+                    </div>
+                </div>
+                <!-- Conteúdo -->
+                <div class="px-5 py-4 flex-1 space-y-2 text-left">
+                    <p class="text-gray-500 text-[13.5px] uppercase tracking-widest mb-3 font-semibold">O que está incluso:</p>
+                    <div class="flex items-start gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-check text-amber-500 mt-0.5 shrink-0"></i>
+                        <span>Edição e publicação do <strong class="text-gray-900">site</strong></span>
+                    </div>
+                    <div class="flex items-start gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-check text-amber-500 mt-0.5 shrink-0"></i>
+                        <span>Criação e configuração profissional das páginas no <strong class="text-gray-900">Facebook</strong> e <strong class="text-gray-900">LinkedIn</strong></span>
+                    </div>
+                    <div class="flex items-start gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-check text-amber-500 mt-0.5 shrink-0"></i>
+                        <span>Início do <strong class="text-gray-900">GMN</strong> e <strong class="text-gray-900">Instagram</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD MÊS 2+ -->
+            <div class="relative rounded-2xl overflow-hidden border border-green-400/40 bg-green-50 flex flex-col">
+                <!-- Faixa topo -->
+                <div class="bg-green-100 border-b border-green-300/50 px-5 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🔄</span>
+                        <div class="text-left">
+                            <p class="text-green-700 font-black text-xs md:text-sm uppercase tracking-widest">Mês 02 em diante</p>
+                            <p class="text-green-600/80 text-[13.5px] font-medium">Recorrência Mensal</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[13.5px] text-gray-500 uppercase tracking-wider">por mês</p>
+                        <p class="text-2xl md:text-3xl font-black text-green-600 leading-none">R$ 850</p>
+                    </div>
+                </div>
+                <!-- Conteúdo -->
+                <div class="px-5 py-4 flex-1 space-y-2">
+                    <p class="text-gray-500 text-[13.5px] uppercase tracking-widest mb-3 font-semibold">O que está incluso:</p>
+                    <div class="flex items-start gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-check text-green-500 mt-0.5 shrink-0"></i>
+                        <span>Gestão mensal de <strong class="text-gray-900">redes sociais</strong></span>
+                    </div>
+                    <div class="flex items-start gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-check text-green-500 mt-0.5 shrink-0"></i>
+                        <span>Atualização constante do <strong class="text-gray-900">site</strong></span>
+                    </div>
+                    <div class="flex items-start gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-check text-green-500 mt-0.5 shrink-0"></i>
+                        <span>Monitoramento de <strong class="text-gray-900">tráfego pago</strong></span>
+                    </div>
+                    <div class="flex items-start gap-2 text-xs md:text-sm text-gray-600">
+                        <i class="fa-solid fa-circle-check text-green-500 mt-0.5 shrink-0"></i>
+                        <span>Entrega de <strong class="text-gray-900">relatórios de leads</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nota -->
+        <div class="mt-4 w-full max-w-5xl bg-amber-50 border border-amber-300 rounded-2xl p-3 md:p-4 text-left flex items-start gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-amber-500 text-lg mt-0.5 shrink-0"></i>
+            <p class="text-amber-700 text-xs md:text-sm leading-relaxed">
+                <strong>Observação:</strong> O valor de investimento em anúncios (verba para Google / Meta) é pago diretamente às plataformas e <strong>não está incluso</strong> nos honorários de gestão da Orbee360.
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 5: DETALHAMENTO MÊS 1 ===== -->
+    <div class="slide" id="slide5">
+        <img class="slide-bg" src="bg_slide5.png" alt="">
+        <div class="slide-overlay"></div>
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 text-left w-full max-w-5xl border-l-4 md:border-l-8 border-red-600 pl-4 md:pl-6 text-gray-900">
+            Fase de <span class="accent-red">Implementação</span> — Mês 1
+        </h2>
+        <p class="text-gray-500 text-sm md:text-base mb-6 max-w-3xl text-left w-full">
+            Para que a ADP Engenharia tenha uma <strong class="text-gray-900">base sólida</strong>, executaremos as seguintes frentes imediatas:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-5xl">
+            <!-- Web Design -->
+            <div class="bg-card text-center border-b-4 border-blue-500 flex flex-col items-center gap-3">
+                <div class="icon-box bg-blue-600/20 mx-auto">
+                    <i class="fa-solid fa-code text-blue-500 text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Web Design</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Revisão de textos, otimização de imagens de engenharia e publicação do domínio.</p>
+                </div>
+            </div>
+            <!-- Identidade Social -->
+            <div class="bg-card text-center border-b-4 border-purple-500 flex flex-col items-center gap-3">
+                <div class="icon-box bg-purple-600/20 mx-auto">
+                    <i class="fa-solid fa-users text-purple-500 text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">Identidade Social</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Configuração de LinkedIn (B2B e parcerias) e Facebook (autoridade local).</p>
+                </div>
+            </div>
+            <!-- SEO Local -->
+            <div class="bg-card text-center border-b-4 border-red-600 flex flex-col items-center gap-3">
+                <div class="icon-box bg-red-600/20 mx-auto">
+                    <i class="fa-solid fa-map-location-dot text-red-500 text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm md:text-base mb-1 text-gray-900">SEO Local</h3>
+                    <p class="text-gray-500 text-xs md:text-sm">Verificação e higienização dos dados no Google Maps.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Nano Banana progresso -->
+        <div class="mt-6 flex items-center gap-3 justify-center">
+            <!-- <span class="nano" role="img" aria-label="nano construindo">🍌</span>
+            <div class="flex gap-1">
+                <div class="w-8 h-2 rounded-full bg-red-600"></div>
+                <div class="w-8 h-2 rounded-full bg-gray-700"></div>
+                <div class="w-8 h-2 rounded-full bg-gray-700"></div>
+            </div>
+            <span class="text-xs text-gray-500">Mês 1 de 3</span> -->
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 6: DIFERENCIAIS ===== -->
+    <div class="slide" id="slide6">
+        <img class="slide-bg" src="bg_slide6.png" alt="">
+        <div class="slide-overlay"></div>
+        <h2 class="text-2xl md:text-4xl font-bold mb-5 md:mb-8 w-full max-w-5xl text-center text-gray-900">
+            Por que a <span class="accent-red">Orbee360</span>?
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-5xl">
+            <div class="bg-card text-center space-y-3">
+                <span class="text-4xl md:text-5xl" role="img" aria-label="estrela">⭐</span>
+                <h3 class="font-bold text-sm md:text-base text-gray-900">Foco em Autoridade</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Construímos a reputação digital que clientes de alto valor buscam antes de contratar.</p>
+            </div>
+            <div class="bg-card text-center space-y-3">
+                <span class="text-4xl md:text-5xl" role="img" aria-label="gráfico">📈</span>
+                <h3 class="font-bold text-sm md:text-base text-gray-900">Resultados Mensuráveis</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Relatórios mensais de leads, alcance e engajamento para total transparência.</p>
+            </div>
+            <div class="bg-card text-center space-y-3">
+                <span class="text-4xl md:text-5xl" role="img" aria-label="aperto de mão">🤝</span>
+                <h3 class="font-bold text-sm md:text-base text-gray-900">Parceria Estratégica</h3>
+                <p class="text-gray-500 text-xs md:text-sm">Não somos apenas uma agência — somos o seu departamento de marketing digital.</p>
+            </div>
+        </div>
+        <div class="mt-6 md:mt-8 bg-red-50 border border-red-200 rounded-2xl p-4 md:p-6 max-w-3xl text-center">
+            <p class="text-sm md:text-lg italic text-gray-600 leading-relaxed">
+                "Enquanto a ADP Engenharia faz a obra acontecer,<br class="hidden md:block"> a Orbee360 faz o mercado saber disso."
+            </p>
+        </div>
+        <div class="mt-4 flex justify-center">
+            <!-- <span class="nano" role="img" aria-label="nano aplaudindo">🍌👏</span> -->
+        </div>
+    </div>
+
+    <!-- ===== SLIDE 7: FECHAMENTO ===== -->
+    <div class="slide" id="slide7">
+        <img class="slide-bg" src="bg_slide7.png" alt="">
+        <div class="slide-overlay"></div>
+        <div class="text-center space-y-6 md:space-y-8 px-2 max-w-4xl mx-auto">
+            <div class="flex justify-center">
+                <span style="font-size:6.75rem; line-height:1;" role="img" aria-label="construção e digital">🏗️🌐</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl font-black leading-tight text-gray-900">
+                Vamos <span class="accent-red">construir</span> juntos<br>sua presença digital?
+            </h1>
+            <p class="text-base md:text-xl text-gray-500 max-w-xl mx-auto leading-relaxed">
+                A <strong class="text-gray-900">ADP Engenharia</strong> já tem a competência técnica. A Orbee360 vai garantir que o mercado reconheça isso.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <div class="bg-card px-6 py-3 text-left">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Início Imediato</p>
+                    <p class="font-bold text-lg md:text-2xl text-gray-900">Mês 1 — <span class="text-amber-500">R$ 1.200</span></p>
+                </div>
+                <div class="bg-card px-6 py-3 text-left border border-green-400/40">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Gestão Mensal</p>
+                    <p class="font-bold text-lg md:text-2xl text-gray-900">Mês 2+ — <span class="text-green-600">R$ 850</span></p>
+                </div>
+            </div>
+            <button class="px-8 py-4 md:px-12 md:py-5 bg-red-600 text-white font-black text-lg md:text-xl rounded-2xl hover:bg-red-500 transition shadow-2xl shadow-red-500/30">
+                APROVAR PROPOSTA
+            </button>
+        </div>
+    </div>
+    <!-- ===== SLIDE 8: ENCERRAMENTO / CTA ===== -->
+    <div class="slide" id="slide8">
+        <img class="slide-bg" src="bg_slide8.png" alt="">
+        <div class="slide-overlay"></div>
+        <div class="text-center space-y-6 md:space-y-8 px-2 max-w-4xl mx-auto">
+            <div class="flex justify-center">
+                <span style="font-size:6.75rem; line-height:1;" role="img" aria-label="thumbs up">👍</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl font-black leading-tight text-gray-900">
+                Pronto para impulsionar sua presença digital?
+            </h1>
+            <p class="text-base md:text-xl text-gray-500 max-w-xl mx-auto leading-relaxed">
+                Entre em contato e descubra como a Orbee360 pode transformar seu negócio local.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/5511999999999" target="_blank" class="bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-500 transition">
+                    Chamar no WhatsApp
+                </a>
+                <button class="px-8 py-4 md:px-12 md:py-5 bg-red-600 text-white font-black text-lg md:text-xl rounded-2xl hover:bg-red-500 transition shadow-2xl shadow-red-500/30">
+                    APROVAR PROPOSTA
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <div class="fixed bottom-4 right-4 md:bottom-10 md:right-10 flex gap-2 md:gap-4 items-center z-50">
+        <button onclick="prevSlide()" class="nav-btn">
+            <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <div class="px-4 py-1.5 md:px-6 md:py-2 bg-white border border-gray-200 rounded-full font-bold text-gray-500 min-w-[80px] md:min-w-[100px] text-center text-sm md:text-base shadow-sm">
+            <span id="slideCounter">1</span> / 8
+        </div>
+        <button onclick="nextSlide()" class="nav-btn bg-red-600 hover:bg-red-500 text-white border-red-600">
+            <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                s.classList.remove('active');
+                if (i + 1 === currentSlide) s.classList.add('active');
+            });
+            document.getElementById('slideCounter').innerText = currentSlide;
+        }
+        function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 1) { currentSlide--; updateSlide(); } }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const diffX = touchStartX - e.changedTouches[0].screenX;
+            const diffY = touchStartY - e.changedTouches[0].screenY;
+            if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+                if (diffX > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
